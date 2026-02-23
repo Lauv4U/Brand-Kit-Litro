@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Litro — Brand Rulebook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --green:      #1A8A6F;
+  --green-deep: #0F5A47;
+  --green-pale: #E4F4EF;
+  --gold:       #F2C94C;
+  --gold-dim:   #B8942A;
+  --ink:        #0D1F1A;
+  --body:       #3D5450;
+  --muted:      #8AADA6;
+  --border:     #D4E8E3;
+  --bg:         #F5FAF8;
+  --white:      #FFFFFF;
+  --dark:       #071812;
+  --dark-card:  #0D2A22;
+  --dark-b:     #163D31;
+  --dark-muted: #2A5044;
+}
+
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.6;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  position: fixed;
+  left: 0; top: 0; bottom: 0;
+  width: 230px;
+  background: var(--dark);
+  border-right: 1px solid var(--dark-b);
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  z-index: 100;
+  overflow-y: auto;
+}
+.sb-logo {
+  padding: 1.75rem 1.5rem 1.5rem;
+  border-bottom: 1px solid var(--dark-b);
+}
+.sb-logo-mark {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+  color: var(--bg);
+}
+.sb-logo-mark span { color: var(--green); }
+.sb-doc-title {
+  font-size: 0.62rem;
+  color: var(--dark-muted);
+  letter-spacing: 0.06em;
+  margin-top: 0.2rem;
+  font-weight: 300;
+}
+.sb-section-group { padding: 1.25rem 0 0.5rem; }
+.sb-group-label {
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dark-muted);
+  padding: 0 1.5rem;
+  margin-bottom: 0.4rem;
+}
+.sb-nav { list-style: none; }
+.sb-nav li a {
+  display: block;
+  padding: 0.45rem 1.5rem;
+  font-size: 0.75rem;
+  color: #3A6458;
+  text-decoration: none;
+  font-weight: 400;
+  transition: color 0.12s, background 0.12s;
+  border-left: 2px solid transparent;
+}
+.sb-nav li a:hover,
+.sb-nav li a.active {
+  color: var(--bg);
+  background: rgba(26,138,111,0.07);
+  border-left-color: var(--green);
+}
+.sb-bottom {
+  margin-top: auto;
+  padding: 1.25rem 1.5rem;
+  border-top: 1px solid var(--dark-b);
+  font-size: 0.65rem;
+  color: var(--dark-muted);
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+/* ── MAIN ── */
+.main { margin-left: 230px; }
+
+/* ── COVER ── */
+.cover {
+  background: var(--dark);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 5rem 4rem;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--dark-b);
+}
+.cover-bg-word {
+  position: absolute;
+  top: 50%; right: -5%;
+  transform: translateY(-50%);
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 26vw;
+  font-weight: 800;
+  color: transparent;
+  -webkit-text-stroke: 1px #0F2E24;
+  letter-spacing: -0.04em;
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+}
+.cover-glow {
+  position: absolute;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(26,138,111,0.12) 0%, transparent 70%);
+  top: -15%; right: 5%;
+  pointer-events: none;
+}
+.cover-inner { position: relative; max-width: 700px; }
+.cover-eyebrow {
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 1.75rem;
+  display: flex; align-items: center; gap: 0.75rem;
+}
+.cover-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 20px; height: 1.5px;
+  background: var(--green);
+}
+.cover h1 {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  color: var(--bg);
+  margin-bottom: 1.5rem;
+}
+.cover h1 em { font-style: normal; color: var(--green); }
+.cover-sub {
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.9;
+  max-width: 480px;
+  margin-bottom: 3rem;
+}
+.cover-pills {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.cover-pill {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dark-muted);
+  border: 1px solid var(--dark-b);
+  padding: 0.35rem 0.85rem;
+  border-radius: 100px;
+}
+
+/* ── SECTION WRAPPER ── */
+.section {
+  padding: 5rem 4rem;
+  border-bottom: 1px solid var(--border);
+}
+.section.dark {
+  background: var(--dark);
+  border-bottom-color: var(--dark-b);
+}
+.section.dark-card {
+  background: var(--dark-card);
+  border-bottom-color: var(--dark-b);
+}
+.section-inner { max-width: 820px; }
+
+/* ── SECTION HEADERS ── */
+.sec-num {
+  font-size: 0.58rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 0.4rem;
+  font-weight: 500;
+}
+.sec-num.dim { color: var(--dark-muted); }
+.sec-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 0.75rem;
+  color: var(--ink);
+}
+.sec-title.light { color: var(--bg); }
+.sec-intro {
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--body);
+  line-height: 1.9;
+  max-width: 580px;
+  margin-bottom: 3rem;
+}
+.sec-intro.light { color: var(--muted); }
+
+/* ── SUBSECTION LABEL ── */
+.sub-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+.sub-label.first { margin-top: 0; }
+.sub-label.dim { color: var(--dark-b); }
+
+/* ── RULE CARDS ── */
+.rule-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.rule-grid.dark-bg { background: var(--dark-b); }
+.rule-card {
+  background: var(--white);
+  padding: 1.5rem;
+}
+.rule-card.dark-bg { background: var(--dark); }
+.rule-card.card-bg { background: var(--dark-card); }
+.rc-rule-num {
+  font-size: 0.55rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+.rc-rule-num.dim { color: var(--dark-muted); }
+.rc-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  margin-bottom: 0.5rem;
+}
+.rc-title.light { color: var(--bg); }
+.rc-body {
+  font-size: 0.78rem;
+  font-weight: 300;
+  color: var(--body);
+  line-height: 1.7;
+}
+.rc-body.light { color: var(--muted); }
+.rc-example {
+  margin-top: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  background: var(--bg);
+  border-radius: 6px;
+  border-left: 2px solid var(--green);
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--green-deep);
+  line-height: 1.55;
+}
+.rc-example.warn {
+  background: #FEF9EC;
+  border-left-color: var(--gold);
+  color: var(--gold-dim);
+}
+.rc-example.dark-ex {
+  background: var(--dark-b);
+  border-left-color: var(--green);
+  color: var(--muted);
+}
+
+/* ── DO / DON'T ── */
+.do-dont {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.do-dont.dark-bg { background: var(--dark-b); }
+.do-col, .dont-col {
+  padding: 1.5rem;
+}
+.do-col { background: var(--white); border-top: 3px solid var(--green); }
+.dont-col { background: var(--white); border-top: 3px solid #B84040; }
+.do-col.dark-bg { background: var(--dark); border-top-color: var(--green); }
+.dont-col.dark-bg { background: var(--dark); border-top-color: #B84040; }
+.dd-header {
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+.do-col .dd-header { color: var(--green); }
+.dont-col .dd-header { color: #B84040; }
+.dd-item {
+  display: flex;
+  gap: 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 300;
+  line-height: 1.6;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--body);
+}
+.dd-item.light { color: var(--muted); border-bottom-color: var(--dark-b); }
+.dd-item:last-child { border-bottom: none; }
+.dd-item::before { flex-shrink: 0; font-size: 0.7rem; margin-top: 0.15rem; }
+.do-col .dd-item::before { content: '✓'; color: var(--green); }
+.dont-col .dd-item::before { content: '✗'; color: #B84040; }
+
+/* ── COLOR SWATCHES ── */
+.swatch-row {
+  display: flex;
+  border-radius: 10px;
+  overflow: hidden;
+  height: 72px;
+  margin-bottom: 0.5rem;
+}
+.sw { flex: 1; }
+.swatch-labels {
+  display: flex;
+  margin-bottom: 2.5rem;
+}
+.sw-label {
+  flex: 1;
+  text-align: center;
+  font-size: 0.55rem;
+  color: var(--muted);
+  line-height: 1.55;
+  padding-top: 0.4rem;
+  letter-spacing: 0.03em;
+}
+.sw-label b { display: block; color: var(--body); font-weight: 500; font-size: 0.6rem; }
+
+/* ── CANVA PALETTE CARD ── */
+.canva-palette {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+.cp-swatch {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0.6rem 0.5rem;
+  font-size: 0.55rem;
+  letter-spacing: 0.04em;
+}
+.cp-hex { margin-top: 0.25rem; opacity: 0.6; }
+
+/* ── TYPE TABLE ── */
+.type-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.type-table th {
+  background: var(--ink);
+  color: var(--muted);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+  padding: 0.75rem 1rem;
+  text-align: left;
+}
+.type-table td {
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: var(--body);
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  line-height: 1.55;
+  background: var(--white);
+}
+.type-table td:first-child {
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+  width: 160px;
+}
+.type-table tr:last-child td { border-bottom: none; }
+.type-sample {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-style: italic;
+  font-size: 0.72rem;
+}
+
+/* ── LAYOUT DIAGRAMS ── */
+.layout-demo {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem;
+  position: relative;
+}
+.layout-demo.dark-bg {
+  background: var(--dark-card);
+  border-color: var(--dark-b);
+}
+
+/* Margin indicator */
+.margin-box {
+  border: 1.5px dashed var(--border);
+  border-radius: 6px;
+  padding: 1.25rem;
+  position: relative;
+}
+.margin-box.dark-bg { border-color: var(--dark-b); }
+.margin-label {
+  position: absolute;
+  top: -0.5rem; left: 50%;
+  transform: translateX(-50%);
+  background: var(--white);
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0 0.4rem;
+  white-space: nowrap;
+}
+.margin-label.dark-bg { background: var(--dark-card); color: var(--dark-b); }
+
+/* Spacing visualizer */
+.spacing-vis {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.sp-block {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.sp-rect {
+  border-radius: 4px;
+  background: var(--green-pale);
+  border: 1px solid var(--border);
+}
+.sp-label {
+  font-size: 0.68rem;
+  color: var(--muted);
+  white-space: nowrap;
+  font-weight: 400;
+}
+.sp-label b { color: var(--green); font-weight: 600; }
+.sp-gap {
+  background: rgba(242,201,76,0.15);
+  border-top: 1px dashed rgba(242,201,76,0.4);
+  border-bottom: 1px dashed rgba(242,201,76,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  color: var(--gold-dim);
+  font-weight: 500;
+}
+
+/* ── POST FORMAT CARDS ── */
+.format-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 0;
+}
+.format-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.format-preview {
+  background: var(--dark-card);
+  border: 1px solid var(--dark-b);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.format-dims {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--muted);
+  font-family: 'Bricolage Grotesque', sans-serif;
+  letter-spacing: -0.01em;
+}
+.format-name {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--bg);
+}
+.format-use {
+  font-size: 0.68rem;
+  font-weight: 300;
+  color: var(--dark-muted);
+  line-height: 1.5;
+}
+
+/* ── FULL-WIDTH RULE STRIP ── */
+.rule-strip {
+  background: var(--green);
+  padding: 2rem 4rem;
+}
+.rule-strip p {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  line-height: 1.55;
+  max-width: 700px;
+}
+.rule-strip p em {
+  font-style: italic;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  color: rgba(7,24,18,0.6);
+  font-size: 0.88em;
+}
+
+/* ── PHOTOGRAPHY RULES ── */
+.photo-rule-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.photo-rule-cell {
+  background: var(--white);
+  padding: 1.35rem;
+}
+.prc-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+.prc-label.yes { color: var(--green); }
+.prc-label.no  { color: #B84040; }
+.prc-label.note { color: var(--gold-dim); }
+.prc-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.prc-item {
+  font-size: 0.76rem;
+  font-weight: 300;
+  color: var(--body);
+  line-height: 1.5;
+  display: flex;
+  gap: 0.45rem;
+}
+.prc-item::before { flex-shrink: 0; }
+.prc-label.yes ~ .prc-items .prc-item::before { content: '✓'; color: var(--green); font-size: 0.7rem; margin-top: 0.1rem; }
+.prc-label.no ~ .prc-items .prc-item::before  { content: '✗'; color: #B84040; font-size: 0.7rem; margin-top: 0.1rem; }
+.prc-label.note ~ .prc-items .prc-item::before { content: '→'; color: var(--gold-dim); font-size: 0.7rem; margin-top: 0.1rem; }
+
+/* ── CANVA QUICK REF ── */
+.quick-ref-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--dark-b);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.qr-item {
+  background: var(--dark);
+  padding: 1.35rem 1.5rem;
+}
+.qr-label {
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+.qr-value {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--bg);
+  letter-spacing: -0.01em;
+  margin-bottom: 0.25rem;
+}
+.qr-sub {
+  font-size: 0.72rem;
+  font-weight: 300;
+  color: var(--dark-muted);
+  line-height: 1.55;
+}
+
+/* ── VOICE BOX ── */
+.voice-row {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  border-bottom: 1px solid var(--dark-b);
+}
+.voice-row:last-child { border-bottom: none; }
+.vr-ctx {
+  padding: 1.1rem 1rem;
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--green);
+  font-weight: 500;
+  border-right: 1px solid var(--dark-b);
+  background: var(--dark-card);
+}
+.vr-text {
+  padding: 1.1rem 1.35rem;
+  font-size: 0.83rem;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.75;
+  background: var(--dark);
+}
+.vr-text strong { color: var(--bg); font-weight: 400; }
+
+/* ── CHECKLIST ── */
+.checklist {
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--dark-b);
+}
+.cl-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 1rem 1.35rem;
+  border-bottom: 1px solid var(--dark-b);
+  background: var(--dark);
+}
+.cl-item:last-child { border-bottom: none; }
+.cl-box {
+  width: 18px; height: 18px;
+  border: 1.5px solid var(--dark-b);
+  border-radius: 4px;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+.cl-text {
+  font-size: 0.82rem;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.65;
+}
+.cl-text strong { color: var(--bg); font-weight: 400; }
+</style>
+</head>
+<body>
+
+<nav class="sidebar">
+  <div class="sb-logo">
+    <div class="sb-logo-mark">LITRO<span>.</span></div>
+    <div class="sb-doc-title">Brand Rulebook · Canva Edition · v1.0</div>
+  </div>
+
+  <div class="sb-section-group">
+    <div class="sb-group-label">Foundation</div>
+    <ul class="sb-nav">
+      <li><a href="#colors">Colors</a></li>
+      <li><a href="#typography">Typography</a></li>
+      <li><a href="#spacing">Spacing & Layout</a></li>
+    </ul>
+  </div>
+
+  <div class="sb-section-group">
+    <div class="sb-group-label">Content</div>
+    <ul class="sb-nav">
+      <li><a href="#formats">Post Formats</a></li>
+      <li><a href="#photography">Photography</a></li>
+      <li><a href="#copy">Copy & Voice</a></li>
+    </ul>
+  </div>
+
+  <div class="sb-section-group">
+    <div class="sb-group-label">By Platform</div>
+    <ul class="sb-nav">
+      <li><a href="#facebook">Facebook</a></li>
+      <li><a href="#instagram">Instagram</a></li>
+      <li><a href="#print">Print & Physical</a></li>
+    </ul>
+  </div>
+
+  <div class="sb-section-group">
+    <div class="sb-group-label">Reference</div>
+    <ul class="sb-nav">
+      <li><a href="#canva-setup">Canva Setup</a></li>
+      <li><a href="#checklist">Pre-publish Checklist</a></li>
+    </ul>
+  </div>
+
+  <div class="sb-bottom">
+    Every design you make<br>represents a store owner<br>who deserves to be taken seriously.
+  </div>
+</nav>
+
+<div class="main">
+
+<!-- ══════ COVER ══════ -->
+<div class="cover" id="cover">
+  <div class="cover-bg-word">LITRO</div>
+  <div class="cover-glow"></div>
+  <div class="cover-inner">
+    <div class="cover-eyebrow">Litro Store Tracker — Brand Rulebook</div>
+    <h1>Make it look<br>like <em>Litro.</em><br>Every time.</h1>
+    <p class="cover-sub">
+      Specific, actionable rules for creating on-brand content in Canva. Colors, fonts, spacing, photography, copy — everything you need to open a blank canvas and know exactly what to do.
+    </p>
+    <div class="cover-pills">
+      <div class="cover-pill">Canva Edition</div>
+      <div class="cover-pill">v1.0 · 2025</div>
+      <div class="cover-pill">Facebook · Instagram · Print</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════ 01 COLORS ══════ -->
+<section class="section" id="colors">
+  <div class="section-inner">
+    <div class="sec-num">01</div>
+    <div class="sec-title">Colors</div>
+    <p class="sec-intro">Five colors. That's it. Every Litro design uses only these — no exceptions, no "close enough." Canva lets you save a brand palette; set this up once and never pick a color manually again.</p>
+
+    <div class="sub-label first">The five colors — add all of these to your Canva brand palette</div>
+
+    <div class="canva-palette">
+      <div class="cp-swatch" style="background:#1A8A6F">
+        <span style="color:#071812;font-weight:700;font-size:0.7rem">Green</span>
+        <span class="cp-hex" style="color:#071812">#1A8A6F</span>
+      </div>
+      <div class="cp-swatch" style="background:#F2C94C">
+        <span style="color:#071812;font-weight:700;font-size:0.7rem">Gold</span>
+        <span class="cp-hex" style="color:#071812">#F2C94C</span>
+      </div>
+      <div class="cp-swatch" style="background:#0D1F1A">
+        <span style="color:#3D5450;font-weight:700;font-size:0.7rem">Ink</span>
+        <span class="cp-hex" style="color:#3D5450">#0D1F1A</span>
+      </div>
+      <div class="cp-swatch" style="background:#F5FAF8; border:1px solid #D4E8E3">
+        <span style="color:#8AADA6;font-weight:700;font-size:0.7rem">Pale</span>
+        <span class="cp-hex" style="color:#8AADA6">#F5FAF8</span>
+      </div>
+      <div class="cp-swatch" style="background:#071812">
+        <span style="color:#163D31;font-weight:700;font-size:0.7rem">Dark</span>
+        <span class="cp-hex" style="color:#163D31">#071812</span>
+      </div>
+    </div>
+
+    <div class="sub-label">The rules for using them</div>
+    <div class="rule-grid">
+      <div class="rule-card">
+        <div class="rc-rule-num">Rule 01</div>
+        <div class="rc-title">Green does most of the work</div>
+        <div class="rc-body">Use green (#1A8A6F) for all primary buttons, icons, accent lines, and highlights. It's the brand color. When in doubt, use green.</div>
+        <div class="rc-example">Primary CTA buttons, icon fills, left-border accents, active states, the wordmark dot</div>
+      </div>
+      <div class="rule-card">
+        <div class="rc-rule-num">Rule 02</div>
+        <div class="rc-title">Gold appears once per design</div>
+        <div class="rc-body">Gold (#F2C94C) is a reward color — it signals something important. Use it on one element per design, maximum. If green is already doing its job, gold might not be needed at all.</div>
+        <div class="rc-example">The ₱0 price badge, a stat callout, a "free forever" chip — one thing only</div>
+      </div>
+      <div class="rule-card">
+        <div class="rc-rule-num">Rule 03</div>
+        <div class="rc-title">Two background modes only</div>
+        <div class="rc-body">Light mode: Pale (#F5FAF8) background, Ink (#0D1F1A) text. Dark mode: Dark (#071812) background, Pale (#F5FAF8) text. Never use pure white (#FFFFFF) or pure black (#000000).</div>
+        <div class="rc-example warn">Never: white background #FFFFFF or black text #000000</div>
+      </div>
+      <div class="rule-card">
+        <div class="rc-rule-num">Rule 04</div>
+        <div class="rc-title">Pick one mode per design</div>
+        <div class="rc-body">Don't mix light and dark within the same design. Choose dark mode for announcements, launches, and bold statements. Choose light mode for educational content, how-tos, and testimonials.</div>
+        <div class="rc-example">Dark mode = energy and confidence. Light mode = clarity and approachability.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rc-rule-num">Rule 05</div>
+        <div class="rc-title">Green on dark = your signature look</div>
+        <div class="rc-body">The #071812 dark background with #1A8A6F green accents is the most distinctive Litro look. Use this for your highest-impact posts — announcements, feature reveals, anything that needs to stop the scroll.</div>
+        <div class="rc-example">Dark BG + green accent + Pale text = the Litro formula</div>
+      </div>
+      <div class="rule-card">
+        <div class="rc-rule-num">Rule 06</div>
+        <div class="rc-title">No other colors. Ever.</div>
+        <div class="rc-body">No gradients. No purple. No red (unless a legitimate error state). No "this green is close enough." If a Canva template uses colors outside these five — replace them all before using it.</div>
+        <div class="rc-example warn">When using Canva templates: replace all colors before anything else</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════ 02 TYPOGRAPHY ══════ -->
+<section class="section dark-card" id="typography">
+  <div class="section-inner">
+    <div class="sec-num dim">02</div>
+    <div class="sec-title light">Typography</div>
+    <p class="sec-intro light">Two fonts. Bricolage Grotesque for everything that needs to make an impression. DM Sans for everything that needs to be read. Both are free and available in Canva.</p>
+
+    <div class="sub-label first dim">How to find them in Canva</div>
+    <div class="quick-ref-grid" style="margin-bottom:2.5rem">
+      <div class="qr-item">
+        <div class="qr-label">Heading Font</div>
+        <div class="qr-value">Bricolage Grotesque</div>
+        <div class="qr-sub">Search "Bricolage" in the Canva font picker. Always use Bold (700) or Extra Bold (800).</div>
+      </div>
+      <div class="qr-item">
+        <div class="qr-label">Body Font</div>
+        <div class="qr-value">DM Sans</div>
+        <div class="qr-sub">Search "DM Sans" in the Canva font picker. Use Light (300) for paragraphs, Medium (500) for labels.</div>
+      </div>
+    </div>
+
+    <div class="sub-label dim">Exact specs for every use case</div>
+    <table class="type-table" style="margin-bottom:2.5rem">
+      <thead>
+        <tr>
+          <th>Element</th>
+          <th>Font</th>
+          <th>Weight</th>
+          <th>Size (in Canva)</th>
+          <th>Color</th>
+          <th>Letter spacing</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Wordmark / LITRO</td>
+          <td>Bricolage Grotesque</td>
+          <td>Extra Bold 800</td>
+          <td>48–72pt (scale to design)</td>
+          <td>Pale or Ink</td>
+          <td>−3 (very tight)</td>
+        </tr>
+        <tr>
+          <td>Hero headline</td>
+          <td>Bricolage Grotesque</td>
+          <td>Bold 700</td>
+          <td>36–60pt</td>
+          <td>Pale or Ink</td>
+          <td>−2 to −3</td>
+        </tr>
+        <tr>
+          <td>Section heading</td>
+          <td>Bricolage Grotesque</td>
+          <td>SemiBold 600</td>
+          <td>24–32pt</td>
+          <td>Pale or Ink</td>
+          <td>−1 to −2</td>
+        </tr>
+        <tr>
+          <td>Subheading</td>
+          <td>Bricolage Grotesque</td>
+          <td>Medium 500</td>
+          <td>18–22pt</td>
+          <td>Pale, Ink, or Green</td>
+          <td>−1</td>
+        </tr>
+        <tr>
+          <td>Body paragraph</td>
+          <td>DM Sans</td>
+          <td>Light 300</td>
+          <td>13–16pt</td>
+          <td>Muted (#8AADA6) or Body (#3D5450)</td>
+          <td>0</td>
+        </tr>
+        <tr>
+          <td>Label / eyebrow</td>
+          <td>DM Sans</td>
+          <td>Medium 500</td>
+          <td>9–11pt</td>
+          <td>Green or Muted</td>
+          <td>+3 to +5 (wide)</td>
+        </tr>
+        <tr>
+          <td>Button text</td>
+          <td>DM Sans</td>
+          <td>Medium 500</td>
+          <td>12–14pt</td>
+          <td>White (on green btn) or Ink</td>
+          <td>0 to +1</td>
+        </tr>
+        <tr>
+          <td>Caption / fine print</td>
+          <td>DM Sans</td>
+          <td>Light 300</td>
+          <td>10–11pt</td>
+          <td>Muted (#8AADA6)</td>
+          <td>0</td>
+        </tr>
+        <tr>
+          <td>Numbers / stats</td>
+          <td>Bricolage Grotesque</td>
+          <td>Bold 700</td>
+          <td>32–56pt</td>
+          <td>Green or Pale</td>
+          <td>−2 to −3</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="do-dont dark-bg">
+      <div class="do-col dark-bg">
+        <div class="dd-header">Do</div>
+        <div class="dd-item light">Set headlines to tracking −2 or tighter. Bricolage looks best tight.</div>
+        <div class="dd-item light">Use all-caps for eyebrow labels only — never for headlines.</div>
+        <div class="dd-item light">Left-align almost always. Center only for very short single-line stats.</div>
+        <div class="dd-item light">Keep body copy at Light 300 — it reads better at small sizes.</div>
+        <div class="dd-item light">Use Bricolage for numbers in dashboards and data callouts.</div>
+      </div>
+      <div class="dont-col dark-bg">
+        <div class="dd-header">Don't</div>
+        <div class="dd-item light">Mix more than two fonts in any single design.</div>
+        <div class="dd-item light">Use Bricolage at Light or Regular weight — it looks unintentional.</div>
+        <div class="dd-item light">Set body copy tracking to anything other than 0. Wide body = harder to read.</div>
+        <div class="dd-item light">Use decorative or script fonts "for variety." Bricolage is already distinct.</div>
+        <div class="dd-item light">Center-align paragraphs longer than one line.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════ 03 SPACING ══════ -->
+<section class="section" id="spacing">
+  <div class="section-inner">
+    <div class="sec-num">03</div>
+    <div class="sec-title">Spacing & Layout</div>
+    <p class="sec-intro">Empty space is not wasted space — it's what makes the design feel confident instead of desperate. Litro designs breathe. The rule is: when in doubt, add more margin.</p>
+
+    <div class="sub-label first">The 8px grid system</div>
+    <div class="rule-grid" style="margin-bottom:2.5rem">
+      <div class="rule-card">
+        <div class="rc-rule-num">The Rule</div>
+        <div class="rc-title">Everything on multiples of 8</div>
+        <div class="rc-body">Every margin, padding, gap, and element size should be a multiple of 8px. Canva shows you pixel values — use 8, 16, 24, 32, 40, 48, 64, 80, 96. This keeps all your designs visually consistent without thinking about it.</div>
+        <div class="rc-example">Margins: 32px minimum. Section gaps: 48–64px. Element gaps: 16–24px.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rc-rule-num">Margins</div>
+        <div class="rc-title">Safe zone: 5–8% of canvas width</div>
+        <div class="rc-body">For a 1080×1080 post, keep all content inside a margin of at least 54–86px on all sides. For a 1080×1920 Story, use 80px sides and 160px top/bottom. Nothing important ever touches the edge.</div>
+        <div class="rc-example">1080px wide post → minimum 64px margin on all sides</div>
+      </div>
+      <div class="rule-card">
+        <div class="rc-rule-num">Hierarchy</div>
+        <div class="rc-title">Three text levels maximum</div>
+        <div class="rc-body">Every design has at most three text levels: the big thing (headline), the supporting thing (subhead or body), and the small thing (label or caption). If you find yourself adding a fourth level — simplify.</div>
+        <div class="rc-example">Headline → Supporting copy → Label. Three levels. Done.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rc-rule-num">Alignment</div>
+        <div class="rc-title">Left-align everything, then center stats</div>
+        <div class="rc-body">Almost every Litro design is left-aligned — it looks more confident and editorial. The only exception: single large numbers or stats used as a visual anchor, which can be centered or right-aligned for contrast.</div>
+        <div class="rc-example">Headlines, body, labels → left. Stat like "₱0" alone → center or right as accent.</div>
+      </div>
+    </div>
+
+    <div class="sub-label">Spacing visualizer — gaps between elements</div>
+    <div class="layout-demo" style="margin-bottom:2.5rem">
+      <div class="spacing-vis">
+        <div class="sp-block">
+          <div class="sp-rect" style="width:100%;height:20px;background:#E4F4EF"></div>
+          <span class="sp-label"><b>Eyebrow label</b> — DM Sans 500, 10pt, green, tracking +4</span>
+        </div>
+        <div class="sp-gap" style="height:12px;width:100%">8px gap</div>
+        <div class="sp-block">
+          <div class="sp-rect" style="width:100%;height:52px;background:#D4E8E3"></div>
+          <span class="sp-label"><b>Headline</b> — Bricolage 700–800, 36–48pt, ink/pale</span>
+        </div>
+        <div class="sp-gap" style="height:20px;width:100%">16px gap</div>
+        <div class="sp-block">
+          <div class="sp-rect" style="width:100%;height:32px;background:#E4F4EF"></div>
+          <span class="sp-label"><b>Subheading or stat</b> — Bricolage 600, 20–24pt</span>
+        </div>
+        <div class="sp-gap" style="height:20px;width:100%">16px gap</div>
+        <div class="sp-block">
+          <div class="sp-rect" style="width:100%;height:40px;background:#F5FAF8;border:1px solid #D4E8E3"></div>
+          <span class="sp-label"><b>Body copy</b> — DM Sans 300, 13–15pt, muted color</span>
+        </div>
+        <div class="sp-gap" style="height:28px;width:100%">24px gap</div>
+        <div class="sp-block">
+          <div class="sp-rect" style="width:120px;height:28px;background:#1A8A6F;border-radius:4px"></div>
+          <span class="sp-label"><b>CTA button</b> — DM Sans 500, 13pt, white on green</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="do-dont">
+      <div class="do-col">
+        <div class="dd-header">Layout — Do</div>
+        <div class="dd-item">Use the same margin size on all four sides of a design.</div>
+        <div class="dd-item">Group related elements closer together; separate unrelated elements with more space.</div>
+        <div class="dd-item">Let one element be the clear visual hero — largest, most contrast, most space around it.</div>
+        <div class="dd-item">Use a 1–2px green left border on blockquotes or callout boxes.</div>
+        <div class="dd-item">Add a thin (#D4E8E3) border on cards sitting on a pale background.</div>
+      </div>
+      <div class="dont-col">
+        <div class="dd-header">Layout — Don't</div>
+        <div class="dd-item">Fill every empty area. Whitespace is a design element — let it exist.</div>
+        <div class="dd-item">Stack more than 3 text elements without a visual break or image between them.</div>
+        <div class="dd-item">Use Canva's "arrange" to squeeze content so it all fits. Cut content instead.</div>
+        <div class="dd-item">Use more than 2 columns in a mobile-first social post (1080×1080).</div>
+        <div class="dd-item">Add drop shadows to text — it's not part of the Litro visual language.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════ RULE STRIP ══════ -->
+<div class="rule-strip">
+  <p>If it's crowded, it's wrong. If it's loud, it's wrong. Litro designs are confident enough to use space. <em>The empty parts of the canvas are working just as hard as the filled parts.</em></p>
+</div>
+
+
+<!-- ══════ 04 POST FORMATS ══════ -->
+<section class="section dark" id="formats">
+  <div class="section-inner">
+    <div class="sec-num dim">04</div>
+    <div class="sec-title light">Post Formats</div>
+    <p class="sec-intro light">Use these exact canvas sizes in Canva for every post type. Never stretch or crop a design made for one format into another — always start from the right size.</p>
+
+    <div class="sub-label first dim">Approved canvas sizes — set these up as Canva templates</div>
+    <div class="format-grid">
+
+      <div class="format-card">
+        <div class="format-preview" style="aspect-ratio:1/1;padding:1.5rem">
+          <div class="format-dims">1080 × 1080</div>
+        </div>
+        <div class="format-name">Square Post</div>
+        <div class="format-use">Facebook & Instagram feed. Primary format for announcements, features, stats. Use dark mode.</div>
+      </div>
+
+      <div class="format-card">
+        <div class="format-preview" style="aspect-ratio:4/5;padding:1.5rem">
+          <div class="format-dims">1080 × 1350</div>
+        </div>
+        <div class="format-name">Portrait Post</div>
+        <div class="format-use">Instagram feed. Takes up more screen space. Use for testimonials, step-by-step how-tos.</div>
+      </div>
+
+      <div class="format-card">
+        <div class="format-preview" style="aspect-ratio:9/16;padding:1.5rem">
+          <div class="format-dims">1080 × 1920</div>
+        </div>
+        <div class="format-name">Story / Reel Cover</div>
+        <div class="format-use">Facebook & Instagram Stories. Use for quick tips, reminders, behind-the-scenes.</div>
+      </div>
+
+      <div class="format-card">
+        <div class="format-preview" style="aspect-ratio:16/9;padding:1rem">
+          <div class="format-dims">1920 × 1080</div>
+        </div>
+        <div class="format-name">Landscape / Cover</div>
+        <div class="format-use">Facebook cover photo, YouTube thumbnail, presentation slide. Use light mode.</div>
+      </div>
+
+      <div class="format-card">
+        <div class="format-preview" style="aspect-ratio:4/3;padding:1.25rem">
+          <div class="format-dims">1200 × 630</div>
+        </div>
+        <div class="format-name">Link Preview</div>
+        <div class="format-use">Facebook link share OG image. Clean, readable at small sizes. Wordmark + one line of copy only.</div>
+      </div>
+
+      <div class="format-card">
+        <div class="format-preview" style="aspect-ratio:3/4;padding:1.25rem">
+          <div class="format-dims">A4 / Letter</div>
+        </div>
+        <div class="format-name">Document / Flyer</div>
+        <div class="format-use">Printed handouts, onboarding PDFs, distributor decks. Use Canva's A4 preset. Light mode.</div>
+      </div>
+
+    </div>
+
+    <div class="sub-label dim">Template structure — use this layout for every square post</div>
+    <div class="rule-grid dark-bg" style="margin-bottom:0">
+      <div class="rule-card dark-bg">
+        <div class="rc-rule-num dim">Zone 1 — Top</div>
+        <div class="rc-title light">Eyebrow label</div>
+        <div class="rc-body light">DM Sans 500, ~10pt, green, all-caps, tracking +4. 64px from top edge. Example: "FOR SARI-SARI STORES" or "FEATURE UPDATE"</div>
+      </div>
+      <div class="rule-card dark-bg">
+        <div class="rc-rule-num dim">Zone 2 — Middle</div>
+        <div class="rc-title light">Headline + supporting copy</div>
+        <div class="rc-body light">Bricolage 700+ at the largest size that fits in 2–3 lines. DM Sans 300 supporting copy at 13–15pt below it. This is the majority of the design.</div>
+      </div>
+      <div class="rule-card dark-bg">
+        <div class="rc-rule-num dim">Zone 3 — Bottom</div>
+        <div class="rc-title light">LITRO wordmark</div>
+        <div class="rc-body light">64px from bottom edge. Left-aligned. Pale color on dark, Ink color on light. Never larger than the headline. Size: ~24–28pt.</div>
+      </div>
+      <div class="rule-card dark-bg">
+        <div class="rc-rule-num dim">Optional</div>
+        <div class="rc-title light">One visual accent</div>
+        <div class="rc-body light">A thin green horizontal rule under the eyebrow. A gold badge for "Free" or a stat. A subtle large background text (very low opacity, 4–6%). One only.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════ 05 PHOTOGRAPHY ══════ -->
+<section class="section" id="photography">
+  <div class="section-inner">
+    <div class="sec-num">05</div>
+    <div class="sec-title">Photography & Visuals</div>
+    <p class="sec-intro">When you use photos, they need to feel like they belong in the same world as the brand. Real stores. Real people. Natural light. Nothing polished to the point of feeling fake.</p>
+
+    <div class="sub-label first">Photography direction</div>
+    <div class="photo-rule-grid" style="margin-bottom:2.5rem">
+      <div class="photo-rule-cell">
+        <div class="prc-label yes">Use photos of</div>
+        <div class="prc-items">
+          <div class="prc-item">Real sari-sari stores and food stalls — worn shelves, actual products, honest interiors</div>
+          <div class="prc-item">Genuine store owners and staff — candid, working, not posed</div>
+          <div class="prc-item">Natural light — golden hour, store interior light, daylight through a window</div>
+          <div class="prc-item">Hands counting cash, writing in a notebook, typing on a phone</div>
+          <div class="prc-item">Filipino street food and neighborhood context — the world the user lives in</div>
+        </div>
+      </div>
+      <div class="photo-rule-cell">
+        <div class="prc-label no">Never use photos of</div>
+        <div class="prc-items">
+          <div class="prc-item">Stock photo people in corporate settings — suits, boardrooms, handshakes</div>
+          <div class="prc-item">Overly polished product photography that looks like a multinational brand</div>
+          <div class="prc-item">Posed "happy entrepreneur" stock photography</div>
+          <div class="prc-item">Western or foreign contexts — everything should feel unmistakably Filipino</div>
+          <div class="prc-item">Screenshots of other apps or competitor products</div>
+        </div>
+      </div>
+      <div class="photo-rule-cell">
+        <div class="prc-label note">Photo treatment</div>
+        <div class="prc-items">
+          <div class="prc-item">Slight warmth boost in Canva's image editor — adds to the brand feeling</div>
+          <div class="prc-item">Reduce brightness by 10–15% when overlaying text on photos</div>
+          <div class="prc-item">Use a dark overlay (#071812 at 50–65% opacity) when text sits over photos</div>
+          <div class="prc-item">Crop to the canvas size — never leave white letterbox bars</div>
+          <div class="prc-item">If in doubt, don't use the photo — use a flat color background instead</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-label">Illustrations and icons in Canva</div>
+    <div class="rule-grid">
+      <div class="rule-card">
+        <div class="rc-rule-num">Icons</div>
+        <div class="rc-title">Line icons, always</div>
+        <div class="rc-body">In Canva's element library, use outline/line-style icons — not filled, not 3D, not illustrated. Color them green (#1A8A6F). Size: always proportional, never tiny.</div>
+        <div class="rc-example">Search "outline" + your icon keyword in Canva Elements</div>
+      </div>
+      <div class="rule-card">
+        <div class="rc-rule-num">Charts</div>
+        <div class="rc-title">Simple, readable, green-primary</div>
+        <div class="rc-body">Use Canva's chart tool for any data visuals. Primary bars/lines in green. Secondary in muted (#8AADA6). Background always dark or pale — never gray. Remove all chart borders.</div>
+        <div class="rc-example">Bar charts and line graphs only — no pie charts, no 3D charts</div>
+      </div>
+      <div class="rule-card">
+        <div class="rc-rule-num">Frames</div>
+        <div class="rc-title">Phone mockups on dark</div>
+        <div class="rc-body">When showing the Messenger UI, use a clean dark phone frame. Canva has phone mockup frames — choose the minimal flat ones, not the photorealistic glossy ones. Frame color: dark (#071812).</div>
+        <div class="rc-example">Search "phone frame" in Canva Elements → choose minimal/flat style</div>
+      </div>
+      <div class="rule-card">
+        <div class="rc-rule-num">Backgrounds</div>
+        <div class="rc-title">Textures: subtle, never loud</div>
+        <div class="rc-body">If you use a background texture, keep it at 3–6% opacity maximum. Options: a very faint grain texture, a subtle geometric dot pattern in green, or the large LITRO text at 4% opacity as a watermark-style element.</div>
+        <div class="rc-example">LITRO background text: Bricolage 800, 4% opacity, Pale color on dark</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════ 06 COPY ══════ -->
+<section class="section dark" id="copy">
+  <div class="section-inner">
+    <div class="sec-num dim">06</div>
+    <div class="sec-title light">Copy & Voice</div>
+    <p class="sec-intro light">The words are as important as the design. A perfectly laid out post with wrong-sounding copy doesn't feel like Litro. These rules apply to every caption, every headline, every label.</p>
+
+    <div class="sub-label first dim">Voice samples — copy these patterns</div>
+    <div style="border-radius:10px;overflow:hidden;border:1px solid var(--dark-b);margin-bottom:2.5rem">
+      <div class="voice-row">
+        <div class="vr-ctx">Announcement</div>
+        <div class="vr-text"><strong>Track your sales. Own your numbers.</strong> Litro is free — not as a trial, not with conditions. Because every store deserves to know its numbers.</div>
+      </div>
+      <div class="voice-row">
+        <div class="vr-ctx">Feature post</div>
+        <div class="vr-text"><strong>Just type what happened today.</strong> In Taglish, naturally. Litro reads it, records it, and tells you what it means.</div>
+      </div>
+      <div class="voice-row">
+        <div class="vr-ctx">Stat callout</div>
+        <div class="vr-text"><strong>₱0.</strong> That's the monthly cost. Free — because we believe in what you're building.</div>
+      </div>
+      <div class="voice-row">
+        <div class="vr-ctx">Testimonial</div>
+        <div class="vr-text"><strong>"Dati, hula-hula na lang. Ngayon, alam ko na."</strong> — Store owner, Bulacan. On Litro since Day 1.</div>
+      </div>
+      <div class="voice-row">
+        <div class="vr-ctx">Caption opener</div>
+        <div class="vr-text"><strong>You're already doing the work.</strong> Counting the cash. Watching what sells. Carrying the store on your back. Litro is for people like you.</div>
+      </div>
+    </div>
+
+    <div class="sub-label dim">Copy rules</div>
+    <div class="do-dont dark-bg">
+      <div class="do-col dark-bg">
+        <div class="dd-header">Write like this</div>
+        <div class="dd-item light">Short sentences. One idea per sentence. Max 15 words in a headline.</div>
+        <div class="dd-item light">Plain Taglish is always fine — it's the language your user thinks in.</div>
+        <div class="dd-item light">State the benefit first, then the how. "Know your numbers — just type what happened."</div>
+        <div class="dd-item light">Use peso signs and real numbers. ₱4,500 not "thousands of pesos".</div>
+        <div class="dd-item light">End with the brand, not a question. Litro posts conclude, they don't beg.</div>
+        <div class="dd-item light">"Free" appears once per post, prominently. Let it do the work.</div>
+      </div>
+      <div class="dont-col dark-bg">
+        <div class="dd-header">Never write this</div>
+        <div class="dd-item light">Never use: "leverage," "utilize," "empower," "holistic," "journey," "ecosystem."</div>
+        <div class="dd-item light">Never start with "We are excited to announce..." — just announce it.</div>
+        <div class="dd-item light">Never use five exclamation marks when zero will do. Confidence doesn't shout.</div>
+        <div class="dd-item light">Never ask "Are you tired of..." — it's condescending. State the solution instead.</div>
+        <div class="dd-item light">Never describe Litro as "the #1" or "leading" — it's not earned yet and it sounds hollow.</div>
+        <div class="dd-item light">Never use "po" and "opo" in brand copy — it's too deferential. Litro is an equal, not a vendor.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════ 07 FACEBOOK ══════ -->
+<section class="section" id="facebook">
+  <div class="section-inner">
+    <div class="sec-num">07</div>
+    <div class="sec-title">Facebook — Rules</div>
+    <p class="sec-intro">Facebook is your primary platform. This is where your users are, where store owners discover you, and where distributors will look you up. Every post should be able to stand alone as a brand impression.</p>
+
+    <div class="rule-grid" style="margin-bottom:2.5rem">
+      <div class="rule-card">
+        <div class="rc-rule-num">Post frequency</div>
+        <div class="rc-title">3–4 posts per week maximum</div>
+        <div class="rc-body">Fewer, better posts over many mediocre ones. If you don't have anything worth saying this week, post nothing. A silent brand is more dignified than a desperate one.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rc-rule-num">Post types</div>
+        <div class="rc-title">Rotate these four content types</div>
+        <div class="rc-body">1. Feature/how-it-works. 2. Proof (testimonials, stats). 3. Belief (the "why we're free" content). 4. Context (content about sari-sari store life, not just Litro).</div>
+        <div class="rc-example">Don't post three features in a row. Rotate: feature → proof → belief → context.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rc-rule-num">Cover photo</div>
+        <div class="rc-title">1920×1080, updated quarterly</div>
+        <div class="rc-body">Use light mode. Wordmark left, one strong headline right, real store photo or flat color background. No more than 20% text to pass Facebook's ad text density check.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rc-rule-num">Profile photo</div>
+        <div class="rc-title">Green square with LITRO wordmark</div>
+        <div class="rc-body">Dark green (#071812) background. LITRO wordmark in Pale centered. 180×180px in Canva but upload at 500×500 for quality. No other elements. Keep it permanent.</div>
+        <div class="rc-example">Background: #071812 · Wordmark: #F5FAF8 · Size in Canva: 500×500</div>
+      </div>
+      <div class="rule-card">
+        <div class="rc-rule-num">Caption format</div>
+        <div class="rc-title">Hook → Body → CTA → Hashtags</div>
+        <div class="rc-body">First line is the hook (shows before "see more"). Two line breaks after. Body in 2–3 short paragraphs. CTA: "Start for free → m.me/litroapp". Three hashtags max at the bottom.</div>
+        <div class="rc-example">#LitroApp #SariSariStore #NegosyoTips</div>
+      </div>
+      <div class="rule-card">
+        <div class="rc-rule-num">Pinned post</div>
+        <div class="rc-title">Always keep the "what is Litro" post pinned</div>
+        <div class="rc-body">The first thing a new visitor sees should explain the product. Dark mode. 1080×1080. Headline: what it is. Subhead: who it's for. Body: how to start. Wordmark bottom-left.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════ 08 INSTAGRAM ══════ -->
+<section class="section dark-card" id="instagram">
+  <div class="section-inner">
+    <div class="sec-num dim">08</div>
+    <div class="sec-title light">Instagram — Rules</div>
+    <p class="sec-intro light">Instagram is secondary but important for reaching younger food stall owners and entrepreneurs. The grid should look intentional when viewed as a whole — alternate dark and light posts.</p>
+
+    <div class="rule-grid dark-bg" style="margin-bottom:2.5rem">
+      <div class="rule-card dark-bg">
+        <div class="rc-rule-num dim">Grid pattern</div>
+        <div class="rc-title light">Alternate dark and light</div>
+        <div class="rc-body light">Post 1: dark mode. Post 2: light mode. Post 3: dark mode. This creates a checkerboard rhythm on the grid that looks designed without being complicated.</div>
+      </div>
+      <div class="rule-card dark-bg">
+        <div class="rc-rule-num dim">Reels</div>
+        <div class="rc-title light">30 seconds maximum</div>
+        <div class="rc-body light">Cover card: 1080×1920 in Canva with the post headline. Use dark mode. Captions on: assume sound-off viewing. First 2 seconds must hook — start with the most surprising stat or statement.</div>
+      </div>
+      <div class="rule-card dark-bg">
+        <div class="rc-rule-num dim">Stories</div>
+        <div class="rc-title light">One idea per story slide</div>
+        <div class="rc-body light">Never cram a full post into a story. One stat, one quote, one tip — per slide. Use the poll or question sticker once per week for engagement. Always end with a swipe-up or link sticker to the Messenger bot.</div>
+      </div>
+      <div class="rule-card dark-bg">
+        <div class="rc-rule-num dim">Bio</div>
+        <div class="rc-title light">Keep it permanent</div>
+        <div class="rc-body light">Line 1: "Free sales tracker for your store." Line 2: "Works in Messenger — no new app needed." Line 3: Link to Messenger bot. Profile photo: same as Facebook (LITRO on dark).</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════ 09 PRINT ══════ -->
+<section class="section" id="print">
+  <div class="section-inner">
+    <div class="sec-num">09</div>
+    <div class="sec-title">Print & Physical</div>
+    <p class="sec-intro">Litro will eventually live in the physical world — tarpaulins at distributor events, flyers at sari-sari store associations, receipts, stickers. These rules make sure it looks right when printed.</p>
+
+    <div class="rule-grid" style="margin-bottom:2.5rem">
+      <div class="rule-card">
+        <div class="rc-rule-num">Resolution</div>
+        <div class="rc-title">Always design at 300 DPI</div>
+        <div class="rc-body">In Canva: when exporting, choose PDF Print and select "Crop marks and bleed" for anything going to a print shop. For tarpaulins, export as PNG at maximum quality.</div>
+        <div class="rc-example">Canva export: PDF Print → Crop marks → Bleed 3mm</div>
+      </div>
+      <div class="rule-card">
+        <div class="rc-rule-num">Tarpaulin</div>
+        <div class="rc-title">2×3 feet minimum, dark mode</div>
+        <div class="rc-body">Canvas size in Canva: 24×36 inches. Dark mode only for tarpaulins — it prints more distinctively and stands out in a market setting. LITRO wordmark at top-left. QR code bottom-right linking to Messenger bot.</div>
+        <div class="rc-example">Font sizes: Headline 120–160pt. Body 32–40pt. Wordmark 72pt.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rc-rule-num">Flyer</div>
+        <div class="rc-title">A5 size, light mode</div>
+        <div class="rc-body">A5 (148×210mm) in Canva. Light mode for flyers — easier to read in daylight. Include: what Litro is (one sentence), how to start (scan QR), and "Free. Always." as a closing line.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rc-rule-num">Stickers</div>
+        <div class="rc-title">Badge logo on dark green</div>
+        <div class="rc-body">Use Logo C — the badge format. Green background (#1A8A6F), LITRO wordmark in dark ink. Round or square with rounded corners. At least 4cm diameter for readability. Export as PNG with transparent background.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rc-rule-num">QR codes</div>
+        <div class="rc-title">Always include, always test</div>
+        <div class="rc-body">Generate QR in Canva or a free QR generator. Color: dark (#0D1F1A) on pale background — never invert (white QR on dark fails on some scanners). Size: minimum 2.5cm × 2.5cm in print. Always test scan before printing.</div>
+        <div class="rc-example">QR color: #0D1F1A on #F5FAF8 background. Never white-on-dark.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rc-rule-num">Color shift</div>
+        <div class="rc-title">What to expect from the printer</div>
+        <div class="rc-body">The green (#1A8A6F) may print slightly darker or more teal. Request a proof before full print run. If the printer asks for CMYK: C=82 M=24 Y=59 K=7. Gold (#F2C94C): C=4 M=18 Y=78 K=0.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════ 10 CANVA SETUP ══════ -->
+<section class="section dark" id="canva-setup">
+  <div class="section-inner">
+    <div class="sec-num dim">10</div>
+    <div class="sec-title light">Canva Setup Guide</div>
+    <p class="sec-intro light">Do this once. Once your Canva brand kit is configured correctly, every new design starts from the right foundation automatically.</p>
+
+    <div class="sub-label first dim">Step-by-step brand kit setup</div>
+    <div class="quick-ref-grid" style="margin-bottom:2.5rem">
+      <div class="qr-item">
+        <div class="qr-label">Step 1 — Brand Colors</div>
+        <div class="qr-value">Add all 5 hex codes</div>
+        <div class="qr-sub">Brand Kit → Colors → Add palette. Add: #1A8A6F (Green), #F2C94C (Gold), #0D1F1A (Ink), #F5FAF8 (Pale), #071812 (Dark). Name each one.</div>
+      </div>
+      <div class="qr-item">
+        <div class="qr-label">Step 2 — Brand Fonts</div>
+        <div class="qr-value">Set heading + body</div>
+        <div class="qr-sub">Brand Kit → Fonts → Heading: Bricolage Grotesque Bold. Sub-heading: Bricolage Grotesque SemiBold. Body: DM Sans Light.</div>
+      </div>
+      <div class="qr-item">
+        <div class="qr-label">Step 3 — Upload Logo</div>
+        <div class="qr-value">Pale PNG on transparent</div>
+        <div class="qr-sub">Brand Kit → Logos → Upload a PNG of LITRO wordmark in Pale (#F5FAF8) on transparent background. Also upload the dark (#0D1F1A) version for light-mode designs.</div>
+      </div>
+      <div class="qr-item">
+        <div class="qr-label">Step 4 — Save Templates</div>
+        <div class="qr-value">Make 3 starter templates</div>
+        <div class="qr-sub">Create and save: (1) Dark mode 1080×1080 with correct margins and font placeholders. (2) Light mode 1080×1080. (3) Story 1080×1920. Use these as your starting point every time.</div>
+      </div>
+      <div class="qr-item">
+        <div class="qr-label">Step 5 — Grid guides</div>
+        <div class="qr-value">Set margins at 64px</div>
+        <div class="qr-sub">In any design: File → Guides → add guides at 64px from each edge. These become your safe zone. Keep all important content inside these lines.</div>
+      </div>
+      <div class="qr-item">
+        <div class="qr-label">Step 6 — Name convention</div>
+        <div class="qr-value">Litro · Type · Date</div>
+        <div class="qr-sub">Name every Canva design: "Litro · [Type] · [Date]" — e.g., "Litro · Feature Post · 2025-03". Makes it easy to find and reuse designs later.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════ 11 CHECKLIST ══════ -->
+<section class="section dark" id="checklist" style="border-bottom:none;padding-bottom:7rem">
+  <div class="section-inner">
+    <div class="sec-num dim">11</div>
+    <div class="sec-title light">Pre-Publish Checklist</div>
+    <p class="sec-intro light">Run through this before publishing anything. Every item. Every time. Print it out and stick it next to your desk if you have to.</p>
+
+    <div class="checklist">
+      <div class="cl-item"><div class="cl-box"></div><div class="cl-text"><strong>Colors:</strong> Only #1A8A6F, #F2C94C, #0D1F1A, #F5FAF8, or #071812. No others.</div></div>
+      <div class="cl-item"><div class="cl-box"></div><div class="cl-text"><strong>Fonts:</strong> Only Bricolage Grotesque and DM Sans. Nothing else.</div></div>
+      <div class="cl-item"><div class="cl-box"></div><div class="cl-text"><strong>Margins:</strong> All important content is at least 64px from every edge.</div></div>
+      <div class="cl-item"><div class="cl-box"></div><div class="cl-text"><strong>Wordmark:</strong> LITRO appears somewhere in the design, at the correct size and color for the background.</div></div>
+      <div class="cl-item"><div class="cl-box"></div><div class="cl-text"><strong>Mode:</strong> The design is either fully dark mode or fully light mode — not both.</div></div>
+      <div class="cl-item"><div class="cl-box"></div><div class="cl-text"><strong>Gold:</strong> If used, it appears on exactly one element. Not two.</div></div>
+      <div class="cl-item"><div class="cl-box"></div><div class="cl-text"><strong>Hierarchy:</strong> There is one clear headline. It is the biggest, most contrasting element.</div></div>
+      <div class="cl-item"><div class="cl-box"></div><div class="cl-text"><strong>Text:</strong> All text is legible at the actual size it will be seen. Zoom out to 50% and check.</div></div>
+      <div class="cl-item"><div class="cl-box"></div><div class="cl-text"><strong>Copy:</strong> No corporate buzzwords. Sentences are short. The benefit is clear in the first line.</div></div>
+      <div class="cl-item"><div class="cl-box"></div><div class="cl-text"><strong>Spelling:</strong> All Filipino words spelled correctly. Peso sign (₱) not dollar sign ($).</div></div>
+      <div class="cl-item"><div class="cl-box"></div><div class="cl-text"><strong>Canvas size:</strong> The correct format for the platform it's being posted to.</div></div>
+      <div class="cl-item"><div class="cl-box"></div><div class="cl-text"><strong>The gut check:</strong> Does this look like a brand you'd trust with your store's data? If not — fix it before publishing.</div></div>
+    </div>
+
+    <div style="margin-top:3rem;padding:2rem;background:var(--dark-card);border-radius:10px;border-left:3px solid var(--green)">
+      <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:1.1rem;font-weight:600;color:var(--bg);letter-spacing:-0.02em;margin-bottom:0.5rem">The final question before every publish</div>
+      <div style="font-size:0.88rem;font-weight:300;color:var(--muted);line-height:1.85">Does this design make a sari-sari store owner feel seen, capable, and taken seriously? That's the brand. If the answer is yes — publish it.</div>
+    </div>
+
+  </div>
+</section>
+
+</div><!-- /main -->
+
+<script>
+const navLinks = document.querySelectorAll('.sb-nav a');
+const sections = document.querySelectorAll('section[id], div[id]');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 140) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+</script>
+
+</body>
+</html>
